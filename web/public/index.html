@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Janet: Linear Logic Theorem Prover</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="app">
+        <header>
+            <h1>Janet</h1>
+            <p>Propositional Linear Logic Prover</p>
+        </header>
+
+        <section id="setup-screen">
+            <div class="card">
+                <h2>New Proof Session</h2>
+                <form id="setup-form">
+                    <div class="form-group">
+                        <label for="context">Context</label>
+                        <input type="text" id="context" placeholder="e.g., x : A, y : B" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="type">Goal Type</label>
+                        <input type="text" id="type" placeholder="e.g., A * B" required>
+                    </div>
+                    <button type="submit" class="btn primary">Start Proof</button>
+                    <div class="presets">
+                        <button type="button" class="btn small" onclick="fillPreset('x : A', 'A')">Identity (x:A |-
+                            A)</button>
+                        <button type="button" class="btn small" onclick="fillPreset('x : A, y : B', 'A * B')">Tensor
+                            (x:A, y:B |- A*B)</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section id="proof-workspace" class="hidden">
+            <div id="sequent-container" class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h3 style="margin: 0;">Current Sequent</h3>
+                    <button class="btn small" onclick="resetProof()">New Proof</button>
+                </div>
+                <div id="sequent-display" class="sequent-text">Initializing...</div>
+            </div>
+
+            <div id="interaction-area">
+                <div id="status-panel" class="card">
+                    <h3>Status</h3>
+                    <p id="status-message">Waiting for engine...</p>
+                </div>
+
+                <div id="controls-panel">
+                    <div class="control-group">
+                        <h4>Variables</h4>
+                        <div id="variables-list" class="btn-list"></div>
+                    </div>
+                    <div class="control-group">
+                        <h4>Rules</h4>
+                        <div id="rules-list" class="btn-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="console-log" class="card closed">
+                <h4 onclick="toggleConsole()">Console Log (Click to toggle)</h4>
+                <pre id="log-content"></pre>
+            </div>
+        </section>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

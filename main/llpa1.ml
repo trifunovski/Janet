@@ -411,7 +411,26 @@ let rec runStep alpha hls delta drv eqs =
     true ->
         let hlmv = Hashtbl.find hls str in
         let (hctx, r, htp) = Hashtbl.find delta hlmv in
-        (print_endline("Hole "^ str ^ " was selected, with type "^ Typ.toString htp ); analyzeHole alpha hls delta drv eqs str)
+        (print_endline("Hole "^ str ^ " was selected, with type "^ Typ.toString htp );
+         try
+           analyzeHole alpha hls delta drv eqs str
+         with
+           | UnmatchedVariable ->
+               print_endline "Error: Unmatched variable. Please try again.";
+               runStep alpha hls delta drv eqs
+           | UnknownRule ->
+               print_endline "Error: Unknown rule. Please try again.";
+               runStep alpha hls delta drv eqs
+           | Unimplemented ->
+               print_endline "Error: Unimplemented feature. Please try again.";
+               runStep alpha hls delta drv eqs
+           | Stdlib.Parsing.Parse_error ->
+               print_endline "Error: Parse error. Please try again.";
+               runStep alpha hls delta drv eqs
+           | exn ->
+               print_endline ("Error: An unexpected error occurred: " ^ Printexc.to_string exn);
+               runStep alpha hls delta drv eqs
+        )
   | false -> (print_endline ("You have entered a non-existing hole. Please try again."); (runStep alpha hls delta drv eqs))
 
 let startSeq ctx ctxlist tp =

@@ -1,0 +1,240 @@
+:root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-color: #f1f5f9;
+    --accent-color: #3b82f6;
+    --accent-hover: #2563eb;
+    --border-color: #334155;
+    --success-color: #10b981;
+    --hole-color: #eab308;
+    --hole-hover: #ca8a04;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+#app {
+    width: 100%;
+    max-width: 800px;
+    padding: 2rem;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin: 0;
+    background: linear-gradient(to right, #60a5fa, #a855f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1px solid var(--border-color);
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Form Styles */
+.form-group {
+    margin-bottom: 1rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 0.75rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background-color: #0f172a;
+    color: white;
+    font-size: 1rem;
+}
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn.primary {
+    background-color: var(--accent-color);
+    color: white;
+    width: 100%;
+}
+
+.btn.primary:hover {
+    background-color: var(--accent-hover);
+}
+
+.btn.small {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+    background-color: var(--border-color);
+    color: #94a3b8;
+    margin-top: 0.5rem;
+    margin-right: 0.5rem;
+}
+
+.btn.small:hover {
+    background-color: #475569;
+    color: white;
+}
+
+.presets {
+    margin-top: 1rem;
+}
+
+/* Sequent Display */
+.sequent-text {
+    font-family: 'Fira Code', 'JetBrains Mono', monospace;
+    font-size: 1.4rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    background: #0f172a;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.2);
+}
+
+/* Hole Button */
+.hole-btn {
+    background-color: var(--hole-color);
+    color: #0f172a;
+    border: none;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 1.1rem;
+    vertical-align: middle;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 4px rgba(234, 179, 8, 0.3);
+}
+
+.hole-btn:hover {
+    background-color: var(--hole-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px rgba(234, 179, 8, 0.4);
+}
+
+/* Interaction Area */
+#interaction-area {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 1.5rem;
+}
+
+@media (max-width: 800px) {
+    #interaction-area {
+        grid-template-columns: 1fr;
+    }
+}
+
+#status-message {
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.btn-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.action-btn {
+    background-color: #334155;
+    color: white;
+    border: 1px solid #475569;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s;
+    font-family: 'Inter', sans-serif;
+}
+
+.action-btn:hover {
+    background-color: #475569;
+    border-color: #64748b;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.action-btn:active {
+    transform: translateY(0);
+}
+
+/* Console Log */
+#console-log {
+    margin-top: 2rem;
+    opacity: 0.9;
+}
+
+#console-log.closed #log-content {
+    display: none;
+}
+
+#console-log h4 {
+    cursor: pointer;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    color: #94a3b8;
+    user-select: none;
+}
+
+#console-log h4:hover {
+    color: #cbd5e1;
+}
+
+#console-log h4::before {
+    content: '›';
+    display: inline-block;
+    margin-right: 0.5rem;
+    transition: transform 0.2s;
+    font-size: 1.2rem;
+}
+
+#console-log:not(.closed) h4::before {
+    transform: rotate(90deg);
+}
+
+#log-content {
+    background: #000;
+    color: #22c55e;
+    padding: 1rem;
+    border-radius: 8px;
+    max-height: 200px;
+    overflow-y: auto;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.85rem;
+    margin-top: 1rem;
+    border: 1px solid #334155;
+}
